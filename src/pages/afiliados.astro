@@ -9,9 +9,8 @@ import "../styles/home.css";
 
 const t = copyHome("pt-BR");
 
-// Sem cadastro de afiliado dedicado ainda — CTA vai pro WhatsApp com msg pronta.
-// Quando existir o link do programa no Cakto, é só trocar esta constante.
-const WPP = "https://wa.me/551231995949?text=" + encodeURIComponent("Olá! Quero me afiliar ao Notifiquei.");
+// Cadastro de afiliado: convite do programa na Cakto.
+const CADASTRO = "https://app.cakto.com.br/affiliate/invite/21837929-9147-491a-bf3a-b6f02465d042";
 
 const steps = [
   { n: "01", t: "Preenche o formulário", d: "Leva 2 minutos. A gente quer saber seu nicho, audiência estimada e onde pretende divulgar." },
@@ -69,7 +68,7 @@ const jsonLd = [
 >
   <div class="home-page pagina-clara">
   <a href="#conteudo" class="home-skip">{t.meta.skip}</a>
-  <Nav links={t.nav} lang="pt-BR" langLabel={t.meta.navLangLabel} comecar="Quero me afiliar" comecarHref={WPP} />
+  <Nav links={t.nav} lang="pt-BR" langLabel={t.meta.navLangLabel} comecar="Quero me afiliar" comecarHref={CADASTRO} />
 
   <main id="conteudo">
     <!-- HERO -->
@@ -85,7 +84,7 @@ const jsonLd = [
             E ainda leva um cupom exclusivo de <strong>10% de desconto recorrente</strong> pra oferecer pro seu público.
           </p>
           <div class="hero__actions">
-            <a href={WPP} class="btn btn--brand btn--lg">Quero me afiliar <Icon name="arrow" size={20} /></a>
+            <a href={CADASTRO} class="btn btn--brand btn--lg" target="_blank" rel="noopener">Quero me afiliar <Icon name="arrow" size={20} /></a>
             <a href="#calculadora" class="home-text-link">Calcular ganhos <Icon name="diagonal" size={18} /></a>
           </div>
           <ul class="hero__trust">
@@ -206,8 +205,8 @@ const jsonLd = [
         <h2 set:html={marcar("Indica hoje.\n{span}Recebe todo mês.{/span}")} />
         <p>Cadastro em 2 minutos, aprovação em até 48h. Sem teto de ganho, sem vencimento de comissão.</p>
         <div class="home-final__actions">
-          <a href={WPP} class="btn btn--lg">Quero me afiliar <Icon name="arrow" size={22} /></a>
-          <small>Fale com a gente no WhatsApp</small>
+          <a href={CADASTRO} class="btn btn--lg" target="_blank" rel="noopener">Quero me afiliar <Icon name="arrow" size={22} /></a>
+          <small>Cadastro direto na Cakto</small>
         </div>
       </div>
     </section>
