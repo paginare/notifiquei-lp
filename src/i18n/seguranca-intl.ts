@@ -22,13 +22,14 @@ export const segurancaIntl: Record<"en" | "es", {
     dados: [
       { t: "What we process", d: "Your sign-up data, your connected accounts (username, photo, follower count) and the interactions that trigger your automations (comments, story replies and messages)." },
       { t: "For how long", d: "Automation run history is kept for 120 days. Meta access tokens are valid only while the authorization is active. Other periods are in the privacy policy." },
-      { t: "Where", d: "As stated in the privacy policy: AWS and Google Cloud servers, with datacenters in Brazil and the United States, and Turbocloud (a Brazilian provider) for the main API server." },
+      { t: "Where", d: "The API and the database run on servers in Brazil. Media files are stored on Cloudflare, and AI features go through providers in the United States. The full list of providers is in the privacy policy." },
       { t: "Payments", d: "Card payments are processed by Stripe (international) and Cakto (Brazil). Notifiquei doesn't store card data." },
     ],
     direitosKicker: "YOUR RIGHTS", direitosTitulo: "You decide\n{hl}what stays.{/hl}",
     direitos: [
       { t: "Delete your account", d: "In Settings → Delete my account, on the web or in the app. Access is blocked and automations stop immediately; after 30 days the account data is permanently deleted." },
       { t: "Disconnect from Instagram", d: "If you remove Notifiquei in Instagram's settings, Meta notifies us and the account is disconnected. Data deletion requests sent by Meta are also handled automatically." },
+      { t: "Download or erase data", d: "In Settings → Download my data you get a copy of your data. If a follower asks, in Contacts → ⋯ you can download or erase everything we store about them." },
       { t: "Contact our data protection officer", d: "Data Protection Officer (DPO): Antonio Duarte — dpa@notifiquei.com.br." },
     ],
     docsKicker: "DOCUMENTS", docsTitulo: "All in writing.",
@@ -54,13 +55,14 @@ export const segurancaIntl: Record<"en" | "es", {
     dados: [
       { t: "Qué tratamos", d: "Tus datos de registro, las cuentas conectadas (usuario, foto, cantidad de seguidores) y las interacciones que activan tus automatizaciones (comentarios, respuestas a historias y mensajes)." },
       { t: "Por cuánto tiempo", d: "El historial de ejecuciones de las automatizaciones se guarda 120 días. Los accesos a Meta valen solo mientras la autorización esté activa. Los demás plazos están en la política de privacidad." },
-      { t: "Dónde", d: "Según la política de privacidad: servidores de AWS y Google Cloud, con centros de datos en Brasil y Estados Unidos, y Turbocloud (proveedor brasileño) para el servidor principal de la API." },
+      { t: "Dónde", d: "La API y la base de datos están en servidores en Brasil. Los archivos multimedia se guardan en Cloudflare y las funciones de IA pasan por proveedores en Estados Unidos. La lista completa de proveedores está en la política de privacidad." },
       { t: "Pagos", d: "Los pagos con tarjeta los procesan Stripe (internacional) y Cakto (Brasil). Notifiquei no guarda datos de tarjetas." },
     ],
     direitosKicker: "TUS DERECHOS", direitosTitulo: "Tú decides\n{hl}qué se queda.{/hl}",
     direitos: [
       { t: "Eliminar la cuenta", d: "En Configuración → Eliminar mi cuenta, en la web o en la app. El acceso se bloquea y las automatizaciones se detienen al instante; después de 30 días los datos de la cuenta se borran definitivamente." },
       { t: "Desconectar desde Instagram", d: "Si quitas Notifiquei en la configuración de Instagram, Meta nos avisa y la cuenta se desconecta. Las solicitudes de eliminación de datos que envía Meta también se atienden automáticamente." },
+      { t: "Descargar o borrar datos", d: "En Configuración → Descargar mis datos recibes una copia de tus datos. Si un seguidor lo pide, en Contactos → ⋯ puedes descargar o borrar todo lo que guardamos de él." },
       { t: "Hablar con el delegado", d: "Delegado de Protección de Datos (DPO): Antonio Duarte — dpa@notifiquei.com.br." },
     ],
     docsKicker: "DOCUMENTOS", docsTitulo: "Todo por escrito.",

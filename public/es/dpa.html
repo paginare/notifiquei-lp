@@ -190,7 +190,7 @@ if(typeof window.nfAoConsentir==='function')window.nfAoConsentir(carrega);})();<
 
     <p class="legal-eyebrow">LGPD Art. 39 · RGPD Art. 28</p>
     <h1 class="legal-title">Acuerdo de Tratamiento de Datos (DPA)</h1>
-    <p class="legal-meta">Última actualización: 5 de junio de 2026 &nbsp;·&nbsp; Versión 2.0</p>
+    <p class="legal-meta">Última actualización: 8 de noviembre de 2026 &nbsp;·&nbsp; Versión 3.0</p>
 
     <div class="consent-block">
       <div class="consent-icon">🌐</div>
@@ -202,7 +202,7 @@ if(typeof window.nfAoConsentir==='function')window.nfAoConsentir(carrega);})();<
     <div class="consent-block">
       <div class="consent-icon">📋</div>
       <div>
-        <p><strong>Aceptación automática al contratar.</strong> Al crear una cuenta y contratar cualquier plan de Notifiquei, el Responsable declara haber leído, comprendido y aceptado íntegramente este Acuerdo de Tratamiento de Datos, que pasa a formar parte integrante de los <a href="/es/terminos-de-uso">Términos de Uso</a>. La aceptación se registra con fecha, hora e IP en el momento del registro.</p>
+        <p><strong>Aceptación automática al contratar.</strong> Al crear una cuenta y contratar cualquier plan de Notifiquei, el Responsable declara haber leído, comprendido y aceptado íntegramente este Acuerdo de Tratamiento de Datos, que pasa a formar parte integrante de los <a href="/es/terminos-de-uso">Términos de Uso</a>. La aceptación se registra con la fecha y la versión del documento en el momento del registro.</p>
       </div>
     </div>
 
@@ -215,7 +215,7 @@ if(typeof window.nfAoConsentir==='function')window.nfAoConsentir(carrega);})();<
           <div class="party-card">
             <div class="party-label">Encargada (LGPD, Art. 5, VII)</div>
             <div class="party-name">Notifiquei</div>
-            <div class="party-detail">CNPJ 59.859.848/0001-13<br>contato@notifiquei.com.br</div>
+            <div class="party-detail">CNPJ 59.859.848/0001-13<br>dpa@notifiquei.com.br</div>
           </div>
           <div class="party-card">
             <div class="party-label">Responsable (LGPD, Art. 5, VI)</div>
@@ -228,13 +228,15 @@ if(typeof window.nfAoConsentir==='function')window.nfAoConsentir(carrega);})();<
 
       <section>
         <h2><span class="sec-num">2</span> Objeto y naturaleza del tratamiento</h2>
-        <p>Notifiquei actúa como <strong>Encargada</strong> en el tratamiento de los datos personales de terceros (seguidores, comentaristas y remitentes de mensajes directos en Instagram) que interactúan con las automatizaciones configuradas por el Responsable (el Cliente).</p>
+        <p>Notifiquei actúa como <strong>Encargada</strong> en el tratamiento de los datos personales de terceros (seguidores, comentaristas y remitentes de mensajes directos en Instagram, Facebook, TikTok y WhatsApp) que interactúan con las automatizaciones configuradas por el Responsable (el Cliente).</p>
         <p>El tratamiento realizado por Notifiquei incluye:</p>
         <ul>
           <li>Recepción y procesamiento de mensajes directos (DMs) recibidos por el perfil del Responsable;</li>
           <li>Lectura y respuesta automatizada a comentarios en las publicaciones del Responsable;</li>
           <li>Procesamiento de interacciones en historias, conforme a los flujos configurados por el Responsable;</li>
-          <li>Almacenamiento temporal de los identificadores de usuario de Instagram necesarios para operar las automatizaciones;</li>
+          <li>Almacenamiento de identificadores, nombre de usuario, nombre y foto de perfil, mensajes y comentarios, para operar las automatizaciones y mostrar el historial en el panel;</li>
+          <li>Procesamiento mediante inteligencia artificial, cuando el Responsable activa funciones de IA (respuestas automáticas, intención de compra, sentimiento, transcripción de audio);</li>
+          <li>Seguimiento de clics en los enlaces enviados (fecha, IP y navegador; los dos últimos se eliminan a los 180 días);</li>
           <li>Generación de informes y estadísticas de uso para el Responsable.</li>
         </ul>
         <p>Notifiquei <strong>no determina las finalidades del tratamiento</strong> — estas son definidas exclusivamente por el Responsable al configurar los flujos de automatización.</p>
@@ -249,10 +251,14 @@ if(typeof window.nfAoConsentir==='function')window.nfAoConsentir(carrega);})();<
             <tr><td>Identificador único de usuario (PSID/IGSID)</td><td>Usuarios que enviaron un DM o comentaron</td><td>API oficial de Meta</td></tr>
             <tr><td>Contenido de los mensajes recibidos</td><td>Usuarios que iniciaron una conversación</td><td>API oficial de Meta</td></tr>
             <tr><td>Contenido de los comentarios públicos</td><td>Usuarios que comentaron en publicaciones</td><td>API oficial de Meta</td></tr>
-            <tr><td>Marca temporal de las interacciones</td><td>Todos los anteriores</td><td>API oficial de Meta</td></tr>
+            <tr><td>Nombre y foto de perfil</td><td>Usuarios que interactuaron</td><td>API oficial de Meta / TikTok</td></tr>
+            <tr><td>Clasificaciones automáticas (intención de compra, sentimiento, puntuación)</td><td>Usuarios que interactuaron, cuando el Responsable activa la función</td><td>Generadas por la plataforma</td></tr>
+            <tr><td>IP y navegador de quien hizo clic en un enlace</td><td>Quien hizo clic en un enlace enviado</td><td>Clic en el enlace</td></tr>
+            <tr><td>Fecha y hora de las interacciones</td><td>Todos los anteriores</td><td>API oficial de Meta / TikTok</td></tr>
           </tbody>
         </table>
-        <p>Notifiquei no trata datos sensibles (art. 5, II de la LGPD; art. 9 del RGPD) en el marco de este Acuerdo.</p>
+        <p>Notifiquei no solicita ni clasifica datos sensibles (art. 5, II de la LGPD; art. 9 del RGPD). Como el contenido de los mensajes es libre, el interesado puede escribir un dato sensible por iniciativa propia; en ese caso, el dato se trata solo para operar el flujo configurado por el Responsable.</p>
+        <p>La audiencia del Responsable puede incluir adolescentes. El Responsable no debe utilizar la plataforma para la elaboración de perfiles publicitarios ni para comunicaciones comerciales dirigidas a niños, niñas y adolescentes (art. 14 de la LGPD y Ley 15.211/2025 — ECA Digital).</p>
       </section>
 
       <section>
@@ -263,11 +269,14 @@ if(typeof window.nfAoConsentir==='function')window.nfAoConsentir(carrega);})();<
 
       <section>
         <h2><span class="sec-num">5</span> Duración del tratamiento</h2>
-        <p>El tratamiento de datos de terceros (seguidores/contactos del Responsable) se realiza durante la vigencia del contrato de servicios. Tras la cancelación de la cuenta:</p>
+        <p>El tratamiento de datos de terceros (seguidores/contactos del Responsable) se realiza durante la vigencia del contrato de servicios:</p>
         <ul>
-          <li>Los datos de interacción (contenido de mensajes y comentarios) se eliminan en un plazo máximo de 30 (treinta) días;</li>
-          <li>Los identificadores técnicos necesarios para la auditoría se conservan hasta 90 (noventa) días adicionales;</li>
-          <li>Los registros de seguridad se conservan durante 6 (seis) meses, conforme exige el Marco Civil de Internet de Brasil.</li>
+          <li>Los mensajes, comentarios y contactos se conservan mientras exista la cuenta conectada. El Responsable puede eliminar en cualquier momento todos los datos de una persona desde el panel (Contactos → ⋯ → Eliminar todos los datos);</li>
+          <li>La IP y el navegador de los clics en enlaces se eliminan a los 180 (ciento ochenta) días;</li>
+          <li>Si el titular de la cuenta quita la aplicación o solicita la eliminación a través de Meta, la cuenta conectada y todos los datos derivados de ella se eliminan de inmediato, incluidos los archivos multimedia;</li>
+          <li>Eliminada la cuenta del Responsable, esta queda bloqueada durante 30 (treinta) días y luego se elimina de forma definitiva, con todos los datos de terceros y archivos multimedia;</li>
+          <li>El registro de auditoría (quién accedió, exportó o eliminó datos) se conserva hasta 5 (cinco) años, sin el contenido de los mensajes;</li>
+          <li>Los registros de acceso a aplicaciones se conservan durante un mínimo de 6 (seis) meses, conforme al art. 15 del Marco Civil de Internet de Brasil.</li>
         </ul>
       </section>
 
@@ -277,8 +286,8 @@ if(typeof window.nfAoConsentir==='function')window.nfAoConsentir(carrega);})();<
         <ul>
           <li>Tratar los datos personales exclusivamente conforme a las instrucciones documentadas del Responsable;</li>
           <li>Garantizar que las personas autorizadas para tratar los datos estén sujetas a obligaciones de confidencialidad;</li>
-          <li>Implementar medidas técnicas y organizativas adecuadas para garantizar la seguridad de los datos (cifrado en tránsito TLS, control de acceso por función, registros de auditoría);</li>
-          <li>Notificar al Responsable en un plazo máximo de 72 (setenta y dos) horas si tiene conocimiento de un incidente de seguridad que afecte a datos tratados en este Acuerdo;</li>
+          <li>Implementar medidas técnicas y organizativas adecuadas para garantizar la seguridad de los datos (cifrado en tránsito TLS, tokens cifrados con AES-256, control de acceso por función, registro de auditoría de accesos);</li>
+          <li>Notificar al Responsable sin demora y en un plazo máximo de 72 (setenta y dos) horas si tiene conocimiento de un incidente de seguridad que afecte a datos tratados en este Acuerdo;</li>
           <li>Asistir al Responsable en la atención de solicitudes de los interesados (art. 18 de la LGPD; arts. 15 a 22 del RGPD), en la medida de lo técnicamente posible;</li>
           <li>Asistir al Responsable en el cumplimiento de las obligaciones relativas a la seguridad, la notificación de incidentes y las evaluaciones de impacto;</li>
           <li>Eliminar o devolver los datos al Responsable al término de los servicios, conforme a los plazos del apartado 5;</li>
@@ -305,19 +314,16 @@ if(typeof window.nfAoConsentir==='function')window.nfAoConsentir(carrega);})();<
         <table class="legal-table">
           <thead><tr><th>Subencargado</th><th>Finalidad</th><th>País</th></tr></thead>
           <tbody>
-            <tr><td>Turbocloud</td><td>Servidor principal de la API (VPS dedicado)</td><td>Brasil</td></tr>
-            <tr><td>Amazon Web Services (AWS)</td><td>Infraestructura en la nube, almacenamiento de datos y servicios auxiliares</td><td>Brasil / EE. UU.</td></tr>
-            <tr><td>Meta Platforms, Inc.</td><td>API oficial de Instagram (origen de los datos)</td><td>EE. UU.</td></tr>
-            <tr><td>Abacatepay</td><td>Procesamiento de pagos (datos del Responsable)</td><td>Brasil</td></tr>
-            <tr><td>Stripe</td><td>Procesamiento de pagos de las suscripciones internacionales (datos del Responsable)</td><td>EE. UU. / Irlanda</td></tr>
-            <tr><td>OpenAI (openai.com)</td><td>Procesamiento de lenguaje natural (IA), transcripción de audio mediante Whisper, análisis de mensajes</td><td>EE. UU.</td></tr>
-            <tr><td>Google Cloud / Google LLC</td><td>Almacenamiento de medios (imágenes/vídeos), modelos de lenguaje (Gemini)</td><td>EE. UU.</td></tr>
-            <tr><td>Anthropic</td><td>Modelos de lenguaje (Claude) para automatizaciones de respuesta</td><td>EE. UU.</td></tr>
-            <tr><td>Resend</td><td>Envío de correos transaccionales (invitaciones, restablecimiento de contraseña, alertas)</td><td>EE. UU.</td></tr>
-            <tr><td>Supabase</td><td>Autenticación, base de datos y almacenamiento de medios (centro de datos en São Paulo, sa-east-1)</td><td>Brasil</td></tr>
-            <tr><td>Cakto</td><td>Procesamiento de pagos (datos del Responsable)</td><td>Brasil</td></tr>
-            <tr><td>Sentry</td><td>Monitorización de errores y rendimiento de la aplicación</td><td>EE. UU.</td></tr>
-            <tr><td>Apple (APNs) / Google (FCM)</td><td>Envío de notificaciones push para las apps móviles</td><td>EE. UU.</td></tr>
+            <tr><td>Núcleo Brasil Servidores</td><td>Servidores de la API y de la base de datos</td><td>Brasil</td></tr>
+            <tr><td>Cloudflare, Inc.</td><td>Panel, protección de red, DNS y almacenamiento de archivos multimedia (R2)</td><td>EE. UU. (red global)</td></tr>
+            <tr><td>Meta Platforms, Inc.</td><td>API oficial de Instagram, Facebook y WhatsApp (origen de los datos y envío de los mensajes)</td><td>EE. UU.</td></tr>
+            <tr><td>TikTok</td><td>API oficial de TikTok (cuando el Responsable conecta una cuenta de TikTok)</td><td>EE. UU. / Singapur</td></tr>
+            <tr><td>APIYI, LLC</td><td>Intermediario de acceso a modelos de IA (OpenAI, Anthropic, Google)</td><td>EE. UU.</td></tr>
+            <tr><td>OpenRouter, Inc.</td><td>Intermediario de acceso a modelos de IA</td><td>EE. UU.</td></tr>
+            <tr><td>OpenAI, Anthropic y Google</td><td>Modelos de IA: respuestas, intención de compra, sentimiento, transcripción de audio</td><td>EE. UU.</td></tr>
+            <tr><td>Resend</td><td>Correos transaccionales (invitaciones, códigos de acceso, alertas)</td><td>EE. UU.</td></tr>
+            <tr><td>Functional Software (Sentry)</td><td>Monitoreo de errores, sin datos personales por defecto</td><td>EE. UU.</td></tr>
+            <tr><td>Apple (APNs) / Google (FCM)</td><td>Notificaciones en las aplicaciones</td><td>EE. UU.</td></tr>
           </tbody>
         </table>
         <p><strong>Autorización general y responsabilidad (RGPD art. 28(2) y (4)).</strong> El Responsable otorga autorización general por escrito para la contratación de los subencargados indicados arriba. Notifiquei impone a cada subencargado, por contrato, las mismas obligaciones de protección de datos de este Acuerdo y sigue siendo plenamente responsable ante el Responsable del cumplimiento de esas obligaciones por parte de los subencargados. Notifiquei informará al Responsable de cualquier cambio relevante en la lista con una antelación mínima de 15 (quince) días, salvo fuerza mayor; el Responsable puede oponerse de forma motivada por escrito a <a href="mailto:dpa@notifiquei.com.br">dpa@notifiquei.com.br</a>.</p>
@@ -329,23 +335,26 @@ if(typeof window.nfAoConsentir==='function')window.nfAoConsentir(carrega);})();<
         <ul>
           <li>Cifrado de datos en tránsito (TLS 1.2+);</li>
           <li>Control de acceso basado en funciones (RBAC) con principio de mínimo privilegio;</li>
-          <li>Registros de acceso y auditoría con retención de 90 días;</li>
+          <li>Tokens de acceso a las redes cifrados (AES-256-GCM);</li>
+          <li>Registro de auditoría de accesos a datos personales (acceso como cliente, exportación y eliminación de datos), conservado hasta 5 años;</li>
+          <li>Registros de la aplicación sin correo electrónico completo y sin datos personales enviados al monitoreo de errores;</li>
           <li>Pruebas de seguridad periódicas;</li>
           <li>Política interna de respuesta a incidentes.</li>
         </ul>
-        <p>En caso de incidente de seguridad que afecte a datos tratados en este Acuerdo, Notifiquei notificará al Responsable en un plazo máximo de 72 (setenta y dos) horas, con descripción de la naturaleza del incidente, las categorías y el número estimado de interesados afectados, y las medidas adoptadas o propuestas para remediarlo.</p>
+        <p>En caso de incidente de seguridad que afecte a datos tratados en este Acuerdo, Notifiquei notificará al Responsable sin demora y en un plazo máximo de 72 (setenta y dos) horas — para que el Responsable pueda cumplir el plazo de 3 días hábiles de la Resolución CD/ANPD n.º 15/2024 —, con descripción de la naturaleza del incidente, las categorías y el número estimado de interesados afectados, y las medidas adoptadas o propuestas para remediarlo.</p>
       </section>
 
       <section>
         <h2><span class="sec-num">10</span> Transferencias internacionales de datos</h2>
-        <p>El servidor principal de la API de Notifiquei opera en infraestructura ubicada en Brasil (Turbocloud), y la base de datos, la autenticación y el almacenamiento de medios se encuentran en un centro de datos en Brasil (Supabase, São Paulo). El tratamiento puede implicar transferencias a Estados Unidos (integración con Meta, monitorización, notificaciones push y proveedores de IA) y, eventualmente, a otros países en el caso de proveedores y pasarelas de inteligencia artificial. Esas transferencias cuentan con salvaguardas adecuadas (art. 33 de la LGPD).</p>
-        <p><strong>Transferencias conforme al RGPD (Capítulo V).</strong> En 2026, la Comisión Europea y la ANPD reconocieron la equivalencia entre la LGPD y el RGPD (adecuación mutua), de modo que la transferencia de datos entre el Espacio Económico Europeo y Brasil se produce de forma directa, sin salvaguardas adicionales. Para las transferencias a subencargados ubicados en países sin decisión de adecuación de la Unión Europea (por ejemplo, Estados Unidos), Notifiquei utiliza las Cláusulas Contractuales Tipo (CCT) de la UE u otro mecanismo válido del Capítulo V, y el Responsable puede solicitar la desactivación de las funcionalidades de inteligencia artificial que dependan de proveedores ubicados fuera de un país con adecuación.</p>
+        <p>Los servidores de la API y la base de datos están en Brasil. El tratamiento implica transferencias a Estados Unidos (red y almacenamiento de archivos multimedia de Cloudflare, API de Meta y de TikTok, proveedores e intermediarios de IA, correo electrónico, monitoreo y notificaciones). Estas transferencias se basan en el art. 33 de la LGPD (ejecución del contrato y cláusulas contractuales con los subencargados); Notifiquei está adoptando las Cláusulas Contractuales Estándar de la ANPD (Resolución CD/ANPD n.º 19/2024) en los contratos que todavía no las incluyen.</p>
+        <p>La clasificación de sentimiento de los comentarios y la de intención de compra en las conversaciones (cuando el mensaje contiene palabras de compra) se ejecutan automáticamente para todas las cuentas; las demás funciones de IA (respuestas automáticas, agente de IA, transcripción) solo se ejecutan cuando el Responsable las activa.</p>
+        <p><strong>Transferencias conforme al RGPD (Capítulo V).</strong> Para los datos de interesados en la Unión Europea enviados a subencargados en países sin decisión de adecuación (por ejemplo, Estados Unidos), Notifiquei utiliza las Cláusulas Contractuales Tipo (CCT) de la UE, la certificación del proveedor en el EU-U.S. Data Privacy Framework, cuando exista, u otro mecanismo válido del Capítulo V.</p>
       </section>
 
       <section>
         <h2><span class="sec-num">11</span> Derechos de los interesados</h2>
-        <p>Cuando un interesado (seguidor/contacto del Responsable) ejerza ante Notifiquei los derechos previstos en el art. 18 de la LGPD o en los arts. 15 a 22 del RGPD, esta redirigirá la solicitud al Responsable en un plazo de 5 (cinco) días hábiles, dado que es el Responsable quien tiene la obligación principal de atenderla.</p>
-        <p>Notifiquei asistirá técnicamente al Responsable en la atención de esas solicitudes en la medida de lo posible, sin coste adicional para hasta 5 (cinco) solicitudes al mes.</p>
+        <p>El Responsable atiende las solicitudes de los interesados directamente desde el panel: en <strong>Contactos → ⋯</strong> puede descargar todos los datos guardados de una persona («Descargar datos de este contacto») o eliminarlos todos («Eliminar todos los datos»), en todas sus cuentas conectadas.</p>
+        <p>Cuando un interesado presente una solicitud (art. 18 de la LGPD o arts. 15 a 22 del RGPD) directamente ante Notifiquei, la remitiremos al Responsable en un plazo de 5 (cinco) días hábiles, dado que el Responsable es quien tiene la obligación principal de atenderla, y lo asistiremos técnicamente sin coste.</p>
       </section>
 
       <section>
@@ -374,7 +383,7 @@ if(typeof window.nfAoConsentir==='function')window.nfAoConsentir(carrega);})();<
           <li><strong>Apoyo en seguridad, violaciones y EIPD (art. 28(3)(f), arts. 33–34 y art. 35):</strong> Notifiquei notifica al Responsable sin dilación indebida (y en un plazo máximo de 72 horas) al tener conocimiento de una violación, y le asiste en las evaluaciones de impacto y consultas previas.</li>
           <li><strong>Eliminación o devolución (art. 28(3)(g)):</strong> al término de los servicios, los datos se eliminan o se devuelven conforme al apartado 5.</li>
           <li><strong>Auditoría (art. 28(3)(h)):</strong> Notifiquei pone a disposición del Responsable la información necesaria para demostrar el cumplimiento y permite auditorías e inspecciones razonables, con aviso previo y sujetas a confidencialidad.</li>
-          <li><strong>Transferencias internacionales (Capítulo V):</strong> conforme al apartado 10 (adecuación Brasil–UE; CCT para países sin adecuación).</li>
+          <li><strong>Transferencias internacionales (Capítulo V):</strong> conforme al apartado 10 (CCT u otro mecanismo válido para países sin adecuación).</li>
         </ul>
         <p><em>Nota: Notifiquei es una empresa establecida en Brasil y no ha designado representante en la UE en los términos del art. 27 del RGPD. Los interesados y las autoridades de la UE pueden contactar directamente con el Delegado de Protección de Datos en <a href="mailto:dpa@notifiquei.com.br">dpa@notifiquei.com.br</a>.</em></p>
       </section>
