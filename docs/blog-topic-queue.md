@@ -239,3 +239,140 @@ Só depois deles entram os Temas 5 em diante, que são hipótese de pauta sem bu
 **Ângulo:** Mostrar quando faz sentido vender pelo direct sem landing page, como montar o fluxo do comentário ao link de pagamento, e quais tipos de produto e público se adaptam melhor a esse modelo.
 
 ---
+
+# Temas gerados em 11/12/2026 (a fila continua pausada)
+
+Seis temas novos, tirados de duas fontes que os Temas 17 a 30 não usaram: as páginas do site que nasceram depois de setembro (`/ferramentas`, `/modelos`, `/developers`, `/afiliados`) e o export de 03/10/2026 em `docs/seo/dados/`. Nenhum post do blog fala dessas páginas nem linka pra elas hoje.
+
+**O que tem de dado e o que não tem.** O export é de 03/10 e não existe leitura de novembro no repositório. Fora a família do sorteio, o `Consultas.csv` não mostra demanda nova, então só o Tema 31 encosta em consulta medida. Os Temas 32 a 36 são hipótese, com a diferença de que cada um aponta pra uma página real do site. Por isso nenhum leva a marca [demanda confirmada]. A ordem abaixo é da evidência mais forte pra mais fraca.
+
+**Antes de escrever qualquer um:** conferir os fatos na página de origem indicada em cada tema (elas mudam mais que o blog) e colocar um link inline pra essa página no corpo do post.
+
+---
+
+## Tema 31 — Sorteador de comentários do Instagram grátis: como usar
+
+**Slug:** sorteador-de-comentarios-do-instagram-gratis
+**Categoria:** Estratégia
+**Cluster:** C2 (comentário vira DM), satélite. Pilar: `como-um-comentario-no-instagram-vira-venda`
+**Consulta-alvo:** sortear comentários do instagram
+**Página de origem:** `/ferramentas/sorteador`
+
+**Evidência:** a família "sortear comentário(s) (do/no) instagram" sem o "como" aparece em 7 variações no `Consultas.csv`, todas entre a posição 39 e 47 (página 4 e 5), servidas pelo post `sorteio-no-instagram-pelos-comentarios`. Esse post explica o sorteio dentro do painel, que é pra quem já é cliente. Quem digita só "sortear comentários" quer a ferramenta, e ela existe em `/ferramentas/sorteador` sem nenhum post apontando pra lá.
+
+**Fatos travados:**
+- O sorteador é grátis, roda no navegador, não pede login e não envia nada pra nenhum servidor
+- A pessoa cola os comentários ou os @ dos participantes, um por linha
+- Dá pra escolher quantos ganhadores e, se quiser, quantos suplentes
+- Tem um filtro opcional "só quem comentou a palavra" (ex.: QUERO)
+- A opção "contar cada participante só uma vez" já vem marcada, então quem comentou várias vezes entra uma vez só
+- O sorteio usa o gerador aleatório criptográfico do navegador (`crypto.getRandomValues`) com embaralhamento Fisher-Yates, então cada participante tem a mesma chance
+- A ferramenta não lê os comentários do post sozinha: quem cola a lista é a pessoa. No Notifiquei (painel) a lista de quem comentou a palavra é salva automaticamente e o re-sorteio leva um clique
+
+**Ângulo:** Tutorial curto do sorteador grátis (colar, filtrar pela palavra, tirar repetido, sortear com suplente) e, no fim, a diferença honesta entre colar a lista na mão e ter a lista montada sozinha no painel.
+
+**Cuidado com canibalização:** o title NÃO pode começar com "sorteio de comentários no Instagram" nem "como sortear comentários no Instagram", que são do post que já está no ar. O foco aqui é "sorteador" e "grátis". Linkar pro post do sorteio com a âncora "sorteio de comentários no Instagram" e ganhar um link de volta dele.
+
+---
+
+## Tema 32 — Como calcular a taxa de engajamento no Instagram
+
+**Slug:** como-calcular-taxa-de-engajamento-no-instagram
+**Categoria:** Estratégia
+**Cluster:** C5 (transformar seguidores em clientes), satélite. Pilar: `transformar-seguidores-em-clientes-no-instagram`
+**Consulta-alvo (hipótese, sem busca medida):** como calcular taxa de engajamento no instagram
+**Página de origem:** `/ferramentas/calculadora-engajamento`
+
+**Fatos travados:**
+- A conta da calculadora é: (curtidas + comentários + salvamentos + compartilhamentos, em média por post) dividido pelo número de seguidores, vezes 100
+- Faixas que a calculadora usa: abaixo de 1% é baixo; de 1% a 3,5% é bom, na média do Instagram; de 3,5% a 6% é ótimo, acima da média; de 6% pra cima é excelente
+- A calculadora é grátis, roda no navegador e não pede login
+- Engajamento alto não é venda: o post `seguidores-que-curtem-mas-nao-compram` já trata disso e deve receber um link lateral
+
+**Ângulo:** Ensinar a conta com um exemplo de números redondos, mostrar as faixas, e virar pra pergunta que importa pra quem vende: o que fazer com o comentário depois que ele chega.
+
+---
+
+## Tema 33 — Link direto pro direct do Instagram: como criar e onde usar
+
+**Slug:** link-direto-para-o-direct-do-instagram
+**Categoria:** Estratégia
+**Cluster:** C3 (funil de vendas pelo direct), satélite. Pilar: `funil-de-vendas-pelo-direct-do-instagram`
+**Consulta-alvo (hipótese, sem busca medida):** link direto pro direct do instagram
+**Página de origem:** `/ferramentas/gerador-link-direct`
+
+**Fatos travados:**
+- O link tem o formato `https://ig.me/m/<usuario>` e abre uma conversa no direct com o perfil, sem a pessoa precisar procurar o @
+- O gerador do Notifiquei cria o link e um QR Code que leva pra mesma conversa; é grátis, roda no navegador e não pede login
+- Onde usar o link: bio, stories e anúncios
+- Onde usar o QR Code: material impresso, embalagem, vitrine e tela em evento
+- Levar gente pro direct só adianta se a resposta vier rápido; quem chega pelo link pode cair num fluxo automático (os modelos "Boas-vindas no primeiro Direct" e "Tira-dúvidas automático no Direct" existem no painel)
+
+**Ângulo:** Mostrar o formato do link, os lugares onde ele rende mais (com um exemplo de embalagem ou balcão com QR) e o que deixar pronto no direct pra quem chega por ele não ficar esperando.
+
+---
+
+## Tema 34 — Modelos prontos de automação pro Instagram: por qual começar
+
+**Slug:** modelos-prontos-de-automacao-para-instagram
+**Categoria:** Estratégia
+**Cluster:** C1 (automação no Instagram), satélite. Pilar: `automacao-no-instagram-guia`
+**Consulta-alvo (hipótese, sem busca medida):** modelos de automação para instagram
+**Página de origem:** `/modelos` (dados em `src/data/modelos.ts`; contar os modelos no arquivo antes de citar o número)
+
+**Fatos travados:**
+- Em 30/09/2026 o painel tinha 16 modelos prontos, divididos em Vendas, Engajamento, Captar contatos, Agendamento, Atendimento e Uso geral
+- Cada modelo começa por um de três gatilhos: comentário no post, resposta ao story ou mensagem no direct
+- Exemplos reais de modelo: "Comentou, recebe o link no Direct", "Cupom de desconto no Direct", "Ebook grátis no Direct", "Sorteio: comente para participar", "Agende sua avaliação", "Horário de funcionamento no Direct", "Boas-vindas no primeiro Direct"
+- O uso é: escolher o modelo, trocar a palavra e o link, e ligar
+- Os modelos ficam dentro do painel do Notifiquei
+- Não citar modelo que dependa de etiquetas: o arquivo de dados registra que esses ficaram de fora porque o recurso estava desligado
+
+**Ângulo:** Em vez de listar os 16, casar três ou quatro tipos de negócio (loja, infoproduto, clínica ou salão, negócio local) com o modelo que faz sentido ligar primeiro e o que trocar nele.
+
+---
+
+## Tema 35 — Como criar automação "comenta QUERO" pela API do Notifiquei
+
+**Slug:** criar-automacao-pela-api-do-notifiquei
+**Categoria:** Estratégia
+**Cluster:** C6 (produto, documentação), satélite. Pilar: `primeiros-passos-no-notifiquei-guia-completo`. Por regra do cluster, não recebe investimento de SEO: é post pra quem já é cliente.
+**Página de origem:** `/developers` e `/developers/referencia`
+
+**Fatos travados:**
+- A API cria, lista, liga e desliga automações do tipo "comenta QUERO": alguém comenta a palavra no post, recebe uma resposta pública e a mensagem no direct, com botão ou carrossel de produtos
+- A API não manda mensagem sozinha. Ela deixa a automação pronta, e quem dispara o envio é o comentário de verdade no Instagram, o que mantém tudo dentro das regras da Meta
+- A chave é gerada no painel (tela API), só pelo dono do time, começa com `ntq_live_` e aparece uma vez só. Ela é presa a um time e só enxerga as contas do Instagram daquele time
+- Toda chamada leva a chave no cabeçalho `X-API-Key`, para `https://api.notifiquei.com.br`
+- Com `"posts": "proximo"` a automação espera o próximo post publicado e se prende a ele sozinha; também existe `"todos"` e lista de posts
+- Limites do Instagram: até 3 botões por mensagem, 20 letras por botão, até 10 cards por carrossel de produtos
+- Passou da cota de pedidos por minuto, a API devolve 429
+- Na tela de chaves existe o botão "Copiar kit pro Claude", que entrega um texto pra colar num Projeto do Claude e criar automação conversando em português
+- Existe especificação OpenAPI 3 pra Postman, Insomnia e geradores de SDK
+- **Não citar agendamento de posts pela API**: está fora da documentação até ser liberado
+
+**Ângulo:** Pra agência ou loja que publica muito: deixar a automação do próximo post criada por código (ou conversando com o Claude) em vez de montar uma por uma no painel. Um exemplo do começo ao fim, sem virar cópia da referência.
+
+---
+
+## Tema 36 — Programa de afiliados do Notifiquei: como funciona a comissão
+
+**Slug:** programa-de-afiliados-do-notifiquei
+**Categoria:** Estratégia
+**Cluster:** C6 (produto, documentação), satélite. Pilar: `primeiros-passos-no-notifiquei-guia-completo`
+**Página de origem:** `/afiliados` (e `/afiliados/kit`, `/afiliados/central`)
+
+**Evidência (fraca):** "programa de afiliado" teve 1 clique em 1 impressão, na posição 7. A página `/afiliados` tem 490 impressões na posição 3,1, mas isso tem cara de sitelink da busca de marca. Este tema fica por último de propósito: a página `/afiliados` já responde quase tudo, e um post só se justifica se trouxer o ângulo abaixo.
+
+**Fatos travados:**
+- Comissão de 30% do pagamento mensal de cada cliente indicado, recorrente, enquanto o cliente continuar ativo, sem teto
+- Paga todo mês pela Cakto, com cookie de 60 dias
+- Cadastro por formulário (cerca de 2 minutos), aprovação em até 48 horas
+- O afiliado recebe link personalizado e um cupom exclusivo de 10% de desconto recorrente pra oferecer ao público
+- O kit do afiliado tem logos, regras de uso, prints e textos prontos
+- Perfis que a página cita: infoprodutor, consultor de marketing, agência digital, influencer de marketing, gestor de tráfego, líder de comunidade
+- A simulação de ganhos da página usa retenção média de 85% ao mês como estimativa, e avisa que o número real varia. Não apresentar valor de ganho como promessa
+
+**Ângulo:** A diferença entre comissão única (afiliado de curso) e comissão recorrente, com uma conta de exemplo usando os 30% e deixando claro que é estimativa. Pra quem já indica ferramenta pra cliente e nunca recebeu por isso.
+
+---
