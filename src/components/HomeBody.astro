@@ -10,6 +10,7 @@
 import Nav from "./Nav.astro";
 import Footer from "./Footer.astro";
 import Icon from "./HomeIcon.astro";
+import Ilustra from "./HomeIlustra.astro";
 import HomeHero from "./HomeHero.astro";
 import HomeAuthority from "./HomeAuthority.astro";
 import HomeDemo from "./HomeDemo.astro";
@@ -55,8 +56,8 @@ const audiences = t.publicos.cards.map((card, i) => ({
   theme: ["pink", "cream", "dark"][i],
   trigger: ["direct", "comment", "story"][i],
 }));
-const steps = t.como.passos.map((passo, i) => ({ ...passo, n: ["01", "02", "03"][i], icon: ["instagram", "chat", "bolt"][i] }));
-const resources = t.extras.cards.map((card, i) => ({ ...card, icon: ["chart", "link", "spark"][i] }));
+const steps = t.como.passos.map((passo, i) => ({ ...passo, n: ["01", "02", "03"][i], icon: (["coracao", "bolha", "brilho"] as const)[i] }));
+const resources = t.extras.cards.map((card, i) => ({ ...card, icon: (["grafico", "corrente", "presente"] as const)[i] }));
 ---
 
   <div class="home-page">
@@ -125,13 +126,14 @@ const resources = t.extras.cards.map((card, i) => ({ ...card, icon: ["chart", "l
               <span class="home-comparison__label">{t.antesDepois.antesRotulo}</span>
               <h3 set:html={marcar(t.antesDepois.antesTitulo)} />
               <div class="waiting-messages" aria-label={t.antesDepois.antesRotulo}>
-                {t.antesDepois.esperando.map((msg, i) => <span>{msg} <span>{["👀", "💬", "🙋"][i]}</span></span>)}
+                {t.antesDepois.esperando.map((msg) => <span>{msg} <Icon name="clock" size={15} /></span>)}
               </div>
               <ul>
                 {t.antesDepois.antesItens.map((item) => <li><Icon name="minus" size={18} /> {item}</li>)}
               </ul>
             </article>
             <article class="home-comparison__after">
+              <img class="home-comparison__noti" src="/assets/home/noti/noti-comemorando-160.webp" srcset="/assets/home/noti/noti-comemorando-160.webp 160w, /assets/home/noti/noti-comemorando-320.webp 320w" sizes="(max-width: 900px) 84px, 132px" width="160" height="160" alt="" loading="lazy" decoding="async" />
               <span class="home-comparison__label"><img src="/assets/favicon.svg" alt="" width="25" height="25" /> {t.antesDepois.depoisRotulo}</span>
               <h3 set:html={marcar(t.antesDepois.depoisTitulo)} />
               <div class="answered-message"><span><Icon name="check" size={22} /></span><div><b>{t.antesDepois.enviado}</b><small>{t.antesDepois.enviadoSub}</small></div><Icon name="spark" size={25} /></div>
@@ -157,7 +159,7 @@ const resources = t.extras.cards.map((card, i) => ({ ...card, icon: ["chart", "l
             </div>
             <div class="affiliate-visual" aria-label={t.afiliados.aria}>
               <div class="affiliate-visual__tag"><Icon name="bolt" size={18} /> {t.afiliados.tag}</div>
-              <div class="affiliate-request"><span>💬</span><div><small>{t.afiliados.comentarioRotulo}</small><b>{t.afiliados.comentario}</b></div></div>
+              <div class="affiliate-request"><Ilustra name="bolha" size={38} /><div><small>{t.afiliados.comentarioRotulo}</small><b>{t.afiliados.comentario}</b></div></div>
               <div class="affiliate-path" aria-hidden="true"><span></span><Icon name="arrow" size={22} /></div>
               <div class="affiliate-reply"><div><img src="/assets/favicon.svg" alt="" width="35" height="35" /><span><b>{t.afiliados.respostaTitulo}</b><small>{t.afiliados.respostaSub}</small></span></div><span class="affiliate-reply__link"><Icon name="link" size={20} /> {t.afiliados.respostaBotao} <Icon name="diagonal" size={20} /></span></div>
               <p>{t.afiliados.fecho}</p>
@@ -181,7 +183,7 @@ const resources = t.extras.cards.map((card, i) => ({ ...card, icon: ["chart", "l
           <div class="home-section-heading"><h2 set:html={marcar(t.extras.titulo)} /><p>{t.extras.lead}</p></div>
           <div class="home-resource-list">
             {resources.map((resource) => (
-              <article><span><Icon name={resource.icon} size={26} /></span><h3>{resource.titulo}</h3><p>{resource.texto}</p></article>
+              <article><span><Ilustra name={resource.icon} size={64} /></span><h3>{resource.titulo}</h3><p>{resource.texto}</p></article>
             ))}
           </div>
         </div>
@@ -190,16 +192,17 @@ const resources = t.extras.cards.map((card, i) => ({ ...card, icon: ["chart", "l
       <section class="home-section home-how" id="como">
         <div class="container">
           <div class="home-centered-heading">
-            <span class="home-section-symbol"><Icon name="bolt" size={29} /></span>
+            <span class="home-section-symbol home-section-symbol--ilustra"><Ilustra name="aviao" size={72} /></span>
             <h2 set:html={marcar(t.como.titulo)} />
             <p>{t.como.lead}</p>
           </div>
           <ol class="home-steps">
             {steps.map((step) => (
-              <li><div class="home-step__top"><span>{step.n}</span><Icon name={step.icon} size={28} /></div><h3>{step.titulo}</h3><p>{step.texto}</p></li>
+              <li><div class="home-step__top"><span>{step.n}</span><Ilustra name={step.icon} size={60} /></div><h3>{step.titulo}</h3><p>{step.texto}</p></li>
             ))}
           </ol>
           <div class="home-how__actions">
+            <img class="home-how__noti" src="/assets/home/noti/noti-apontando-160.webp" srcset="/assets/home/noti/noti-apontando-160.webp 160w, /assets/home/noti/noti-apontando-320.webp 320w" sizes="(max-width: 900px) 72px, 104px" width="160" height="160" alt="" loading="lazy" decoding="async" />
             <a href="#planos" class="btn btn--brand btn--lg br-only" data-home-cta="steps">{t.como.ctaBr} <Icon name="arrow" size={20} /></a>
             <a href="#planos" class="btn btn--brand btn--lg intl-only" data-home-cta="steps">{t.como.ctaIntl} <Icon name="arrow" size={20} /></a>
             <span><Icon name="shield" size={18} /> {t.como.seguranca}</span>
@@ -232,7 +235,10 @@ const resources = t.extras.cards.map((card, i) => ({ ...card, icon: ["chart", "l
 
       <section class="home-final">
         <div class="container home-final__inner">
-          <span class="home-final__bubble" aria-hidden="true">{t.final.bolha}</span>
+          <div class="home-final__noti" aria-hidden="true">
+            <img src="/assets/home/noti/noti-acenando-160.webp" srcset="/assets/home/noti/noti-acenando-160.webp 160w, /assets/home/noti/noti-acenando-320.webp 320w" sizes="(max-width: 900px) 104px, 150px" width="160" height="169" alt="" loading="lazy" decoding="async" />
+            <span class="home-final__bubble">{t.final.bolha}</span>
+          </div>
           <span class="home-kicker">{t.final.kicker}</span>
           <h2 set:html={marcar(t.final.titulo)} />
           <p>{t.final.lead}</p>

@@ -1,5 +1,6 @@
 ---
 import Icon from "./HomeIcon.astro";
+import Ilustra from "./HomeIlustra.astro";
 import { marcar, type CopyHome } from "../i18n/home";
 
 interface Props { t: CopyHome["demo"]; }
@@ -11,7 +12,7 @@ const cena = t.cenas[0];
 <section class="home-section home-showcase" id="plataforma">
   <div class="container">
     <div class="home-centered-heading">
-      <span class="home-section-symbol"><Icon name="chat" size={28} /></span>
+      <span class="home-section-symbol home-section-symbol--ilustra"><Ilustra name="sino" size={72} /></span>
       <h2 set:html={marcar(t.titulo)} />
       <p>{t.lead}</p>
     </div>

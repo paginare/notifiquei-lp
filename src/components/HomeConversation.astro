@@ -16,6 +16,7 @@ const IMAGENS = ["/assets/home/creator-fashion-v2-thumb.webp", "/assets/home/cre
 
 <Fragment set:html={`<style>${animacao}</style>`} />
 <div class="hero-chat" data-chat-loop aria-label={t.topo}>
+  <img class="hero-chat__noti" src="/assets/home/noti/noti-olhando-160.webp" srcset="/assets/home/noti/noti-olhando-160.webp 160w, /assets/home/noti/noti-olhando-320.webp 320w" sizes="(max-width: 900px) 64px, 88px" width="160" height="179" alt="" decoding="async" />
   <div class="hero-chat__top">
     <span><Icon name="instagram" size={16} /> {t.topo}</span>
     <button type="button" data-chat-pause aria-label={t.pausar} aria-pressed="false" hidden>
@@ -32,7 +33,7 @@ const IMAGENS = ["/assets/home/creator-fashion-v2-thumb.webp", "/assets/home/cre
           <Icon name="heart" size={18} />
         </div>
         <div class="hero-chat__typing" data-chat-typing aria-hidden="true">
-          <img src="/assets/favicon.svg" width="24" height="24" alt="" />
+          <img src="/assets/home/noti/noti-avatar-96.webp" width="24" height="24" alt="" />
           <span><i></i><i></i><i></i></span>
         </div>
         <div class="hero-chat__answer" data-chat-answer>
@@ -73,6 +74,11 @@ const IMAGENS = ["/assets/home/creator-fashion-v2-thumb.webp", "/assets/home/cre
   .hero-chat__incoming > svg { flex: none; color: #c40953; }
   .hero-chat__typing { position: absolute; top: 92px; right: 8px; display: flex; align-items: center; gap: 11px; padding: 12px 17px 12px 12px; border-radius: 16px 16px 4px 16px; background: #fff9f4; opacity: 0; visibility: hidden; }
   .hero-chat__typing img { border-radius: 7px; }
+  /* A Nôti espiando por cima da conversa: é ela quem responde por você. */
+  .hero-chat__noti { position: absolute; top: -66px; right: 58px; width: 84px; height: auto; z-index: 1; transform: rotate(6deg); filter: drop-shadow(0 10px 18px #0006); pointer-events: none; animation: hero-noti-espia 5s ease-in-out infinite; }
+  @keyframes hero-noti-espia { 0%, 100% { transform: rotate(6deg) translateY(0); } 50% { transform: rotate(2deg) translateY(-5px); } }
+  @media (prefers-reduced-motion: reduce) { .hero-chat__noti { animation: none; } }
+  @media (max-width: 760px) { .hero-chat__noti { top: -42px; right: 44px; width: 58px; } }
   .hero-chat__typing > span { display: flex; align-items: center; gap: 4px; height: 16px; }
   .hero-chat__typing i { width: 5px; height: 5px; border-radius: 50%; background: #c40953; }
   .hero-chat__answer { position: absolute; top: 95px; right: 0; left: 34px; padding: 17px; color: #fff; background: linear-gradient(130deg, #921048, #6f0a36); border: 1px solid #f98cb63d; border-radius: 20px 20px 5px 20px; box-shadow: 0 14px 35px #3a021833; transform: rotate(1.3deg); }
@@ -99,6 +105,6 @@ const IMAGENS = ["/assets/home/creator-fashion-v2-thumb.webp", "/assets/home/cre
   /* No celular a conversa sai do rodapé do hero e entra no fluxo, logo depois do
      botão: é o único pedaço da página que mostra o produto funcionando, e antes
      só aparecia rolando. */
-  @media (max-width: 760px) { .hero-chat { position: static; width: 100%; max-width: 360px; margin: 12px auto 0; right: auto; bottom: auto; } .hero-chat__top { height: 30px; } .hero-chat__top button { width: 30px; height: 30px; } .hero-chat__answer { top: 82px; } .hero-chat__typing { top: 79px; } .hero-chat__top { padding-left: 9px; } .hero-chat__answer { left: 23px; padding: 15px; } .hero-chat__answer > p { font-size: 12px; } .hero-chat__receipt { top: 304px; } .hero-chat__thanks { top: 274px; } .hero-chat__stage { height: 339px; } }
+  @media (max-width: 760px) { .hero-chat { position: relative; width: 100%; max-width: 360px; margin: 12px auto 0; right: auto; bottom: auto; } .hero-chat__top { height: 30px; } .hero-chat__top button { width: 30px; height: 30px; } .hero-chat__answer { top: 82px; } .hero-chat__typing { top: 79px; } .hero-chat__top { padding-left: 9px; } .hero-chat__answer { left: 23px; padding: 15px; } .hero-chat__answer > p { font-size: 12px; } .hero-chat__receipt { top: 304px; } .hero-chat__thanks { top: 274px; } .hero-chat__stage { height: 339px; } }
   @media (max-width: 350px) { .hero-chat { max-width: calc(100% - 32px); right: 16px; } .hero-chat__incoming { padding: 11px; gap: 7px; right: 7px; } .hero-chat__incoming > svg { display: none; } .hero-chat__incoming small { font-size: 8px; } .hero-chat__answer { left: 16px; padding: 13px; } .hero-chat__link { padding: 7px; gap: 7px; } .hero-chat__link small { font-size: 7px; } .hero-chat__thanks p { font-size: 10px; } }
 </style>

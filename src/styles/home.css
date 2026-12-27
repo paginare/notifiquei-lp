@@ -633,3 +633,46 @@
 .home-page .montar .plan__price { margin: 6px 0 2px; }
 .home-page .montar__sub { margin: 0 0 16px; font-size: 13px; color: var(--ink-soft); min-height: 18px; }
 .home-page .montar__cta { width: 100%; justify-content: center; }
+
+
+/* ---------- Ícones ilustrados + Nôti (27/12/2026) ----------
+   Ícone que ilustra ideia = família 3D rosa (HomeIlustra), no acabamento da
+   Nôti. Ícone de interface = linha (HomeIcon). Sem emoji fazendo papel de ícone. */
+.home-ilustra { display: block; height: auto; object-fit: contain; filter: drop-shadow(0 8px 14px #c4095322); }
+.home-section-symbol--ilustra { width: auto; height: auto; background: none; border-radius: 0; transform: rotate(-8deg); }
+.home-resource-list article > span .home-ilustra { width: 64px; height: 64px; }
+.home-step__top > .home-ilustra { width: 60px; height: 60px; transform: rotate(-6deg); }
+.affiliate-request > .home-ilustra { flex: none; transform: rotate(4deg); }
+.waiting-messages > span > svg { color: #85756a; flex: none; }
+
+/* Nôti comemorando no cartão "Com Notifiquei" — o título diz "Pode comemorar." */
+.home-comparison__after { position: relative; }
+.home-comparison__noti { position: absolute; top: -46px; right: 28px; width: 132px; height: auto; transform: rotate(8deg); filter: drop-shadow(0 14px 22px #0007); pointer-events: none; }
+
+/* Nôti apontando para o botão de começar */
+.home-how__actions { position: relative; }
+.home-how__noti { position: absolute; top: -30px; left: calc(50% - 250px); width: 104px; height: auto; transform: rotate(-4deg); filter: drop-shadow(0 10px 16px #c4095320); pointer-events: none; }
+
+/* FAQ: a Nôti pensando ganha mais presença */
+.home-faq__noti { width: 176px; }
+
+/* Final: a Nôti é quem diz "quero!" */
+.home-final__noti { position: relative; display: block; width: 150px; margin: 0 auto 26px; }
+/* Fundo creme atrás dela: Nôti rosa sobre o rosa da faixa sumia. */
+.home-final__noti::before { content: ""; position: absolute; inset: 8% 2% -4%; border-radius: 50%; background: #fff3ea; box-shadow: 0 10px 0 #14100e18; }
+.home-final__noti img { position: relative; display: block; width: 150px; height: auto; }
+.home-final__noti .home-final__bubble { position: absolute; left: 118px; top: -6px; margin: 0; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .home-comparison__noti { width: 84px; top: -30px; right: 18px; }
+  .home-how__noti { width: 72px; left: calc(50% - 222px); top: -22px; }
+  .home-faq__noti { width: 96px; }
+}
+@media (max-width: 760px) {
+  .home-resource-list article { padding-left: 64px; }
+  .home-resource-list article > span .home-ilustra { width: 48px; height: 48px; }
+  .home-step__top > .home-ilustra { width: 48px; height: 48px; }
+  .home-final__noti, .home-final__noti img { width: 104px; }
+  .home-how__noti { left: calc(50% - 168px); top: -8px; width: 62px; }
+  .home-final__noti .home-final__bubble { left: 80px; top: -12px; font-size: 18px; }
+}

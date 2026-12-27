@@ -1,0 +1,12 @@
+---
+/**
+ * Ícone ilustrado: a família 3D "de massinha" rosa, no mesmo acabamento da
+ * Nôti (vem do site-conceito). Regra da home: ícone que ILUSTRA uma ideia
+ * (passos, recursos, símbolo de seção) usa este; ícone de INTERFACE (seta,
+ * check, play, rótulos pequenos) usa o de linha, HomeIcon. Nada de emoji
+ * como ícone. Arquivos em /assets/home/icones/<nome>-80|160.webp.
+ */
+interface Props { name: "aviao" | "bolha" | "brilho" | "coracao" | "corrente" | "sino" | "grafico" | "presente"; size?: number; class?: string; }
+const { name, size = 56, class: cls } = Astro.props;
+---
+<img class:list={["home-ilustra", cls]} src={`/assets/home/icones/${name}-160.webp`} srcset={`/assets/home/icones/${name}-80.webp 80w, /assets/home/icones/${name}-160.webp 160w`} sizes={`${size}px`} width={size} height={size} alt="" loading="lazy" decoding="async" />

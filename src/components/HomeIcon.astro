@@ -28,4 +28,6 @@ const paths: Record<string, string> = {
   cartao: "M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Zm0 3.5h18M6.5 15h3",
 };
 ---
-<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name] ?? paths.arrow} /></svg>
+{/* Traço fixo na tela (non-scaling-stroke): antes o traço crescia junto com o
+    ícone, e um ícone de 28 px parecia de outra família que um de 15 px. */}
+<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={size < 18 ? 1.6 : 1.9} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name] ?? paths.arrow} vector-effect="non-scaling-stroke" /></svg>
