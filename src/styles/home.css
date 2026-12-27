@@ -657,11 +657,13 @@
 .home-faq__noti { width: 176px; }
 
 /* Final: a Nôti é quem diz "quero!" */
-.home-final__noti { position: relative; display: block; width: 150px; margin: 0 auto 26px; }
-/* Fundo creme atrás dela: Nôti rosa sobre o rosa da faixa sumia. */
-.home-final__noti::before { content: ""; position: absolute; inset: 8% 2% -4%; border-radius: 50%; background: #fff3ea; box-shadow: 0 10px 0 #14100e18; }
-.home-final__noti img { position: relative; display: block; width: 150px; height: auto; }
-.home-final__noti .home-final__bubble { position: absolute; left: 118px; top: -6px; margin: 0; white-space: nowrap; }
+.home-final__noti { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 auto 30px; }
+/* Contorno creme de adesivo seguindo a silhueta: separa a Nôti rosa da faixa rosa
+   sem o disco creme torto (que cortava braço e tentáculos). */
+.home-final__noti img { display: block; width: 150px; height: auto; flex: none;
+  filter: drop-shadow(3px 0 0 #fff3ea) drop-shadow(-3px 0 0 #fff3ea) drop-shadow(0 3px 0 #fff3ea) drop-shadow(0 -3px 0 #fff3ea) drop-shadow(0 10px 0 #14100e1f); }
+/* Balão ao lado dela, na altura do rosto, sem cobrir a cabeça. */
+.home-final__noti .home-final__bubble { margin: 0 0 54px; white-space: nowrap; }
 
 @media (max-width: 900px) {
   .home-comparison__noti { width: 84px; top: -30px; right: 18px; }
@@ -672,7 +674,7 @@
   .home-resource-list article { padding-left: 64px; }
   .home-resource-list article > span .home-ilustra { width: 48px; height: 48px; }
   .home-step__top > .home-ilustra { width: 48px; height: 48px; }
-  .home-final__noti, .home-final__noti img { width: 104px; }
+  .home-final__noti img { width: 108px; }
   .home-how__noti { left: calc(50% - 168px); top: -8px; width: 62px; }
-  .home-final__noti .home-final__bubble { left: 80px; top: -12px; font-size: 18px; }
+  .home-final__noti .home-final__bubble { margin-bottom: 38px; font-size: 18px; padding: 10px 18px; }
 }
