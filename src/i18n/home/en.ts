@@ -39,6 +39,15 @@ export const en: CopyHome = {
     ],
   },
 
+  jornada: {
+    kicker: "HOW IT WORKS, IN PRACTICE",
+    titulo: "From comment\nto {hl}link click.{/hl}",
+    etapas: ["A comment lands on your post.", "Nôti carries the message to the DMs.", "The reply arrives with your link.", "She replies. And clicks."],
+    direct: "DMs",
+    aviso: "New click on your link",
+    avisoSub: "{nome} opened “{link}” · just now",
+  },
+
   autoridade: {
     kicker: "ACCOUNTS CONNECTED TO NOTIFIQUEI",
     titulo: "Big accounts\nare already here.",
@@ -139,6 +148,10 @@ export const en: CopyHome = {
       "Links reaching everyone who wants to know more.",
       "Your time back, to create and to sell.",
     ],
+    caixa: "DMs",
+    esperandoRotulo: "waiting for a reply",
+    zerado: "all answered",
+    respondido: "answered",
     cta: "I want that routine",
   },
 

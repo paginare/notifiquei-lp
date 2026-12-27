@@ -15,6 +15,7 @@ export function initHomeMotion() {
   const demo = page.querySelector<HTMLElement>("#demo");
   if (demo) controlarDemo(demo);
   revelarSecoes(page);
+  cenasDeRolagem(page);
 }
 
 function controlarConversa(loop: HTMLElement) {
@@ -69,8 +70,8 @@ function controlarDemo(demo: HTMLElement) {
 // está visível quando o script roda fica como está — esconder pra reanimar
 // daria uma piscada, já que o script sobe depois do load.
 function revelarSecoes(page: HTMLElement) {
-  const grupos = page.querySelectorAll<HTMLElement>(".authority__intro, .authority__profiles, .home-centered-heading, .home-audience-grid, .home-comparison, .home-resource-list, .home-steps, #plans-grid, .home-final > .container");
-  const comFilhos = ".home-audience-grid, .authority__profiles, .home-comparison, .home-resource-list, .home-steps, #plans-grid";
+  const grupos = page.querySelectorAll<HTMLElement>(".authority__intro, .authority__profiles, .home-centered-heading, .home-audience-grid, .home-resource-list, .home-steps, #plans-grid, .home-final > .container");
+  const comFilhos = ".home-audience-grid, .authority__profiles, .home-resource-list, .home-steps, #plans-grid";
   const alturaTela = innerHeight;
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -86,4 +87,61 @@ function revelarSecoes(page: HTMLElement) {
     alvos.forEach((el, i) => { el.classList.add("nf-rev"); el.style.setProperty("--nf-rev-i", String(i)); });
     observer.observe(grupo);
   });
+}
+
+// Cenas que andam junto com a rolagem (rolar para baixo avança, para cima volta).
+// O layout (seção alta + sticky) é todo do CSS e só liga com JS, movimento
+// liberado e tela alta o bastante; aqui só se lê o quanto já rolou e se escreve
+// atributos. Se o CSS não prendeu nada (tela baixa), não mexe: fica o estado final.
+// A cena 3 (.home-comparison) saiu de revelarSecoes: as duas brigariam pelo transform.
+function cenasDeRolagem(page: HTMLElement) {
+  const cenas: Array<() => void> = [];
+  const limitar = (n: number) => Math.min(1, Math.max(0, n));
+  const preso = (el: Element | null) => !!el && getComputedStyle(el).position === "sticky";
+
+  const jornada = page.querySelector<HTMLElement>('[data-cena="jornada"]');
+  const pin = jornada?.querySelector<HTMLElement>(".home-jornada__pin");
+  if (jornada && pin) {
+    cenas.push(() => {
+      if (!preso(pin)) { delete jornada.dataset.etapa; return; }
+      const r = jornada.getBoundingClientRect();
+      const p = limitar(-r.top / Math.max(1, r.height - innerHeight));
+      jornada.style.setProperty("--p", p.toFixed(3));
+      jornada.dataset.etapa = String(p < 0.2 ? 1 : p < 0.45 ? 2 : p < 0.7 ? 3 : 4);
+    });
+  }
+
+  const direct = page.querySelector<HTMLElement>('[data-cena="direct"]');
+  const trilho = direct?.querySelector<HTMLElement>(".home-comparison__trilho");
+  const inbox = direct?.querySelector<HTMLElement>("[data-inbox]");
+  const contador = inbox?.querySelector<HTMLElement>("[data-inbox-contador]");
+  const itens = inbox ? [...inbox.querySelectorAll<HTMLElement>("[data-inbox-item]")] : [];
+  if (direct && trilho && inbox && contador) {
+    const TOTAL = 80;
+    cenas.push(() => {
+      const fixo = [direct.querySelector(".home-comparison"), direct.querySelector(".home-comparison__before")].find(preso);
+      if (!fixo) {
+        delete direct.dataset.fase; delete inbox.dataset.zerado;
+        itens.forEach((li) => delete li.dataset.ok);
+        return;
+      }
+      const topo = parseFloat(getComputedStyle(fixo).top) || 0;
+      const trilhoVh = parseFloat(getComputedStyle(direct).getPropertyValue("--trilho")) || 100;
+      const p = limitar((topo - trilho.getBoundingClientRect().top) / (trilhoVh * innerHeight / 100));
+      const q = limitar((p - 0.05) / 0.8); // 5%–85% da trilha: a caixa esvazia
+      const n = Math.round(TOTAL * (1 - q));
+      contador.textContent = String(n);
+      inbox.dataset.zerado = n === 0 ? "1" : "0";
+      itens.forEach((li, i) => { li.dataset.ok = q >= (i + 1) / (itens.length + 1) || n === 0 ? "1" : "0"; });
+      direct.dataset.fase = p >= 0.9 ? "fim" : "espera";
+    });
+  }
+  if (!cenas.length) return;
+
+  let pedido = 0;
+  const rodar = () => { pedido = 0; cenas.forEach((c) => c()); };
+  const agendar = () => { if (!pedido) pedido = requestAnimationFrame(rodar); };
+  addEventListener("scroll", agendar, { passive: true });
+  addEventListener("resize", agendar, { passive: true });
+  rodar();
 }

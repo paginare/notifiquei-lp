@@ -49,6 +49,15 @@ export const pt = {
     ],
   },
 
+  jornada: {
+    kicker: "COMO FUNCIONA, NA PRÁTICA",
+    titulo: "Do comentário\nao {hl}clique no link.{/hl}",
+    etapas: ["Chega o comentário no seu post.", "A Nôti leva o recado até o direct.", "A mensagem chega com o seu link.", "A cliente responde. E clica."],
+    direct: "Direct",
+    aviso: "Novo clique no seu link",
+    avisoSub: "{nome} abriu “{link}” · agora",
+  },
+
   autoridade: {
     kicker: "CONTAS CONECTADAS AO NOTIFIQUEI",
     titulo: "Grandes perfis\njá estão por aqui.",
@@ -151,6 +160,10 @@ export const pt = {
       "Links chegando a quem quer saber mais.",
       "Seu tempo de volta para criar e vender.",
     ],
+    caixa: "Direct",
+    esperandoRotulo: "esperando resposta",
+    zerado: "tudo respondido",
+    respondido: "respondido",
     cta: "Quero essa rotina",
   },
 

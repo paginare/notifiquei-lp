@@ -12,6 +12,7 @@ import Footer from "./Footer.astro";
 import Icon from "./HomeIcon.astro";
 import Ilustra from "./HomeIlustra.astro";
 import HomeHero from "./HomeHero.astro";
+import HomeJornada from "./HomeJornada.astro";
 import HomeAuthority from "./HomeAuthority.astro";
 import HomeDemo from "./HomeDemo.astro";
 import HomeMcp from "./HomeMcp.astro";
@@ -57,6 +58,13 @@ const audiences = t.publicos.cards.map((card, i) => ({
   trigger: ["direct", "comment", "story"][i],
 }));
 const steps = t.como.passos.map((passo, i) => ({ ...passo, n: ["01", "02", "03"][i], icon: (["coracao", "bolha", "brilho"] as const)[i] }));
+// Caixa do "Antes × Depois" (cena 3): as perguntas que já estão na página.
+const ex = t.conversa.exemplos;
+const esp = t.antesDepois.esperando;
+const caixaDirect = [
+  { nome: "ana.lu", texto: esp[0] }, { nome: "carol_m", texto: esp[1] }, { nome: ex[0].nome, texto: ex[0].pergunta },
+  { nome: "rafa.s", texto: esp[2] }, { nome: ex[1].nome, texto: ex[1].pergunta },
+];
 const resources = t.extras.cards.map((card, i) => ({ ...card, icon: (["grafico", "corrente", "presente"] as const)[i] }));
 ---
 
@@ -73,6 +81,8 @@ const resources = t.extras.cards.map((card, i) => ({ ...card, icon: (["grafico",
       ) : (
         <LangBanner texto="Ver esta página em português" href="/" />
       )}
+
+      <HomeJornada t={t.jornada} conversa={t.conversa} />
 
       <HomeAuthority t={t.autoridade} />
 
@@ -115,18 +125,32 @@ const resources = t.extras.cards.map((card, i) => ({ ...card, icon: (["grafico",
 
       {lang === "pt-BR" ? <HomeNoti t={t.mcp} /> : <HomeMcp t={t.mcp} />}
 
-      <section class="home-section home-before-after">
+      <section class="home-section home-before-after" data-cena="direct">
         <div class="container">
           <div class="home-centered-heading">
             <span class="home-kicker">{t.antesDepois.kicker}</span>
             <h2 set:html={marcar(t.antesDepois.titulo)} />
           </div>
+          <div class="home-comparison__trilho">
           <div class="home-comparison">
             <article class="home-comparison__before">
               <span class="home-comparison__label">{t.antesDepois.antesRotulo}</span>
               <h3 set:html={marcar(t.antesDepois.antesTitulo)} />
-              <div class="waiting-messages" aria-label={t.antesDepois.antesRotulo}>
-                {t.antesDepois.esperando.map((msg) => <span>{msg} <Icon name="clock" size={15} /></span>)}
+              <div class="inbox" data-inbox>
+                <div class="inbox__topo">
+                  <span><Icon name="instagram" size={15} /> {t.antesDepois.caixa}</span>
+                  <span class="inbox__contador"><b data-inbox-contador aria-hidden="true">0</b> <span class="inbox__esperando">{t.antesDepois.esperandoRotulo}</span><span class="inbox__zerado"><Icon name="check" size={13} /> {t.antesDepois.zerado}</span></span>
+                </div>
+                <ul class="inbox__lista">
+                  {caixaDirect.map((m) => (
+                    <li data-inbox-item>
+                      <span class="inbox__avatar" aria-hidden="true">{m.nome[0].toUpperCase()}</span>
+                      <span class="inbox__texto"><b>{m.nome}</b>{m.texto}</span>
+                      <span class="inbox__status inbox__status--espera"><Icon name="clock" size={14} /></span>
+                      <span class="inbox__status inbox__status--ok"><Icon name="check" size={13} /> {t.antesDepois.respondido}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
               <ul>
                 {t.antesDepois.antesItens.map((item) => <li><Icon name="minus" size={18} /> {item}</li>)}
@@ -143,6 +167,7 @@ const resources = t.extras.cards.map((card, i) => ({ ...card, icon: (["grafico",
               <a href="#planos" class="home-text-link br-only" data-home-cta="mid_page">{t.antesDepois.cta} <Icon name="arrow" size={19} /></a>
               <a href="#planos" class="home-text-link intl-only" data-home-cta="mid_page">{t.antesDepois.cta} <Icon name="arrow" size={19} /></a>
             </article>
+          </div>
           </div>
         </div>
       </section>

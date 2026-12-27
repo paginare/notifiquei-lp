@@ -1,0 +1,220 @@
+---
+/**
+ * Cena 1 — "A jornada do comentário". Anda junto com a rolagem: a seção fica
+ * presa na tela enquanto o comentário vira direct, link e clique (rolar para
+ * cima volta). O CSS decide o layout (alto + sticky só com JS habilitado,
+ * movimento liberado e tela alta o bastante); o JS (home-motion → cenasDeRolagem)
+ * só escreve data-etapa. Sem JS, com movimento reduzido ou tela baixa: a
+ * conversa inteira aparece parada, na ordem de leitura.
+ */
+import Icon from "./HomeIcon.astro";
+import Ilustra from "./HomeIlustra.astro";
+import { marcar, type CopyHome } from "../i18n/home";
+
+interface Props { t: CopyHome["jornada"]; conversa: CopyHome["conversa"]; }
+const { t, conversa } = Astro.props;
+const c = conversa.exemplos[0];
+const avisoSub = t.avisoSub.replace("{nome}", c.nome).replace("{link}", c.link);
+const NOTI = "/assets/home/noti/noti-";
+---
+
+<section class="home-jornada" data-cena="jornada" aria-labelledby="jornada-title">
+  <div class="home-jornada__pin">
+    <div class="container home-jornada__grid">
+      <div class="home-jornada__copy">
+        <span class="home-kicker"><Icon name="spark" size={16} /> {t.kicker}</span>
+        <h2 id="jornada-title" set:html={marcar(t.titulo)} />
+        <ol class="home-jornada__etapas">
+          {t.etapas.map((etapa, i) => <li data-etapa-item={i + 1}><span aria-hidden="true">{i + 1}</span>{etapa}</li>)}
+        </ol>
+        <div class="home-jornada__barra" aria-hidden="true"><i></i></div>
+      </div>
+
+      <div class="home-jornada__palco">
+        <div class="jr-post">
+          <img class="jr-post__foto" src="/assets/home/creator-fashion-v2-thumb.webp" width="52" height="64" alt="" loading="lazy" decoding="async" />
+          <div class="jr-post__comentario">
+            <span class="jr-avatar" aria-hidden="true">{c.inicial}</span>
+            <div><small><b>{c.nome}</b> {c.origem}</small><p>{c.pergunta}</p></div>
+            <Icon name="heart" size={16} />
+          </div>
+          <span class="jr-post__selo"><Icon name="check" size={12} /> {conversa.enviado}</span>
+        </div>
+
+        <div class="jr-noti" aria-hidden="true">
+          <img class="jr-noti__olhando" src={`${NOTI}olhando-160.webp`} width="160" height="179" alt="" loading="lazy" decoding="async" />
+          <img class="jr-noti__apontando" src={`${NOTI}apontando-160.webp`} width="160" height="160" alt="" loading="lazy" decoding="async" />
+          <img class="jr-noti__comemorando" src={`${NOTI}comemorando-160.webp`} width="160" height="160" alt="" loading="lazy" decoding="async" />
+          <span class="jr-noti__recado"><Icon name="send" size={12} /> {c.pergunta}</span>
+        </div>
+
+        <div class="jr-direct">
+          <div class="jr-direct__topo">
+            <span class="jr-avatar" aria-hidden="true">{c.inicial}</span>
+            <b>{c.nome}</b>
+            <small><Icon name="instagram" size={13} /> {t.direct}</small>
+          </div>
+          <div class="jr-direct__corpo">
+            <div class="jr-typing" aria-hidden="true">
+              <img src={`${NOTI}avatar-96.webp`} width="22" height="22" alt="" loading="lazy" />
+              <span><i></i><i></i><i></i></span>
+            </div>
+            <div class="jr-msg">
+              <div class="jr-msg__de"><Icon name="spark" size={13} /> {conversa.respondeu}</div>
+              <p>{c.resposta}</p>
+              <div class="jr-msg__link">
+                <img src="/assets/home/creator-fashion-v2-thumb.webp" width="40" height="47" alt="" loading="lazy" decoding="async" />
+                <span><small>{c.rotulo}</small><b>{c.link}</b></span>
+                <Icon name="diagonal" size={17} />
+              </div>
+            </div>
+            <div class="jr-reply"><span class="jr-avatar" aria-hidden="true">{c.inicial}</span><p>{c.obrigada}</p></div>
+          </div>
+        </div>
+
+        <div class="jr-aviso" role="status">
+          <Ilustra name="sino" size={40} />
+          <span><b>{t.aviso}</b><small>{avisoSub}</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-jornada { background: var(--home-soft-pink); color: var(--ink); overflow-x: clip; }
+  .home-jornada__pin { padding-block: clamp(72px, 8vw, 116px); }
+  .home-jornada__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .home-jornada h2 { margin-top: 19px; }
+  .home-jornada__etapas { display: grid; gap: 10px; margin-top: 34px; counter-reset: none; }
+  .home-jornada__etapas li { display: flex; align-items: center; gap: 14px; font-size: 16px; line-height: 1.5; color: var(--ink-soft); transition: color .35s, opacity .35s, transform .35s; }
+  .home-jornada__etapas li > span { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; font-size: 12px; font-weight: 700; background: #fff8; color: var(--brand-ink); transition: background .35s, color .35s; }
+  .home-jornada__barra { display: none; }
+
+  .home-jornada__palco { position: relative; display: grid; gap: 14px; padding-top: 6px; }
+  .jr-avatar { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: #efd5d8; color: #83515e; font-size: 12px; }
+
+  .jr-post { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px; background: #fffdfa; border-radius: 20px; box-shadow: 0 12px 30px #6f0a3614; transform: rotate(-1.5deg); }
+  .jr-post__foto { flex: none; width: 52px; height: 64px; border-radius: 10px; object-fit: cover; object-position: center 20%; }
+  .jr-post__comentario { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+  .jr-post__comentario > div { flex: 1; min-width: 0; }
+  .jr-post__comentario small { display: block; font-size: 10px; color: #817472; }
+  .jr-post__comentario small b { color: #46363a; font-weight: 600; }
+  .jr-post__comentario p { margin-top: 3px; font-size: 14px; line-height: 1.45; }
+  .jr-post__comentario > svg { flex: none; color: #c40953; }
+  .jr-post__selo { position: absolute; right: 14px; bottom: -11px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 20px; font-size: 10px; font-weight: 600; color: #fff; background: #1f8a5b; transition: opacity .35s, transform .35s; }
+
+  .jr-noti { position: absolute; z-index: 4; top: -58px; right: -26px; width: 86px; pointer-events: none; transition: transform .6s cubic-bezier(.3, 1.3, .5, 1); }
+  .jr-noti img { position: absolute; inset: 0 auto auto 0; width: 86px; height: auto; filter: drop-shadow(0 10px 16px #6f0a3633); transition: opacity .3s; }
+  .jr-noti__olhando, .jr-noti__apontando { opacity: 0; }
+  .jr-noti__recado { position: absolute; top: 34px; right: 74px; display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 14px 14px 4px 14px; white-space: nowrap; font-size: 11px; font-weight: 600; color: #fff; background: var(--brand-ink); box-shadow: 0 8px 18px #6f0a3633; opacity: 0; transform: scale(.6); transform-origin: right bottom; transition: opacity .3s, transform .3s; }
+
+  .jr-direct { position: relative; background: #fffdfa; border-radius: 22px; box-shadow: 0 18px 40px #6f0a361f; overflow: hidden; transition: opacity .4s, transform .4s; }
+  .jr-direct__topo { display: flex; align-items: center; gap: 9px; padding: 12px 16px; border-bottom: 1px solid #f0e3e6; font-size: 13px; }
+  .jr-direct__topo small { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; font-size: 11px; color: #817472; }
+  .jr-direct__corpo { position: relative; display: grid; gap: 12px; padding: 16px; }
+  .jr-typing { position: absolute; top: 16px; right: 16px; display: flex; align-items: center; gap: 9px; padding: 10px 14px 10px 10px; border-radius: 16px 16px 4px 16px; background: #f6e6ec; opacity: 0; transition: opacity .3s; }
+  .jr-typing img { border-radius: 6px; }
+  .jr-typing > span { display: flex; gap: 4px; }
+  .jr-typing i { width: 5px; height: 5px; border-radius: 50%; background: #c40953; animation: jr-pontinho 1s infinite ease-in-out; }
+  .jr-typing i:nth-child(2) { animation-delay: .15s; } .jr-typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes jr-pontinho { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-3px); opacity: 1; } }
+  .jr-msg { margin-left: 28px; padding: 15px; color: #fff; background: linear-gradient(130deg, #921048, #6f0a36); border-radius: 18px 18px 5px 18px; transition: opacity .4s, transform .4s; }
+  .jr-msg__de { display: flex; align-items: center; gap: 6px; font-size: 10px; color: #ffe3ee; }
+  .jr-msg > p { margin-top: 8px; font-size: 14px; line-height: 1.6; }
+  .jr-msg__link { display: flex; align-items: center; gap: 10px; margin-top: 11px; padding: 7px; color: #25201f; background: #fffaf7; border-radius: 11px; }
+  .jr-msg__link img { flex: none; width: 40px; height: 47px; border-radius: 6px; object-fit: cover; object-position: center 20%; }
+  .jr-msg__link > span { flex: 1; min-width: 0; }
+  .jr-msg__link small { display: block; font-size: 9px; color: #82706f; }
+  .jr-msg__link b { display: block; margin-top: 2px; font-size: 12px; color: #bc0c51; }
+  .jr-msg__link > svg { flex: none; color: #bc0c51; }
+  .jr-reply { display: flex; align-items: center; gap: 8px; margin-right: 40px; transition: opacity .4s, transform .4s; }
+  .jr-reply .jr-avatar { width: 26px; height: 26px; font-size: 10px; }
+  .jr-reply p { padding: 10px 13px; font-size: 13px; background: #f3ebe4; border-radius: 14px 14px 14px 4px; }
+
+  .jr-aviso { position: relative; z-index: 3; display: flex; align-items: center; gap: 12px; margin: -4px 0 0 auto; width: min(100%, 300px); padding: 12px 16px 12px 12px; color: var(--paper); background: var(--ink); border-radius: 16px; box-shadow: 0 16px 34px #24221f40; transform: rotate(1.5deg); transition: opacity .4s, transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+  .jr-aviso b, .jr-aviso small { display: block; }
+  .jr-aviso b { font-size: 13px; }
+  .jr-aviso small { margin-top: 2px; font-size: 11px; color: #cdbcb7; }
+  .jr-aviso :global(.home-ilustra) { flex: none; }
+
+  /* ---------- Estados (só existem quando o JS escreve data-etapa) ---------- */
+  .home-jornada[data-etapa] .home-jornada__etapas li { opacity: .45; }
+  .home-jornada[data-etapa="1"] .home-jornada__etapas li[data-etapa-item="1"],
+  .home-jornada[data-etapa="2"] .home-jornada__etapas li[data-etapa-item="2"],
+  .home-jornada[data-etapa="3"] .home-jornada__etapas li[data-etapa-item="3"],
+  .home-jornada[data-etapa="4"] .home-jornada__etapas li[data-etapa-item="4"] { opacity: 1; color: var(--ink); transform: translateX(4px); }
+  .home-jornada[data-etapa="1"] .home-jornada__etapas li[data-etapa-item="1"] > span,
+  .home-jornada[data-etapa="2"] .home-jornada__etapas li[data-etapa-item="2"] > span,
+  .home-jornada[data-etapa="3"] .home-jornada__etapas li[data-etapa-item="3"] > span,
+  .home-jornada[data-etapa="4"] .home-jornada__etapas li[data-etapa-item="4"] > span { background: var(--brand-ink); color: #fff; }
+
+  /* Etapa 1: só o comentário; a Nôti espia por cima dele. */
+  .home-jornada[data-etapa="1"] .jr-noti { transform: translate(-40px, 0) rotate(-6deg); }
+  .home-jornada[data-etapa="1"] .jr-noti__olhando { opacity: 1; }
+  .home-jornada[data-etapa="1"] .jr-noti__comemorando { opacity: 0; }
+  .home-jornada[data-etapa="1"] :is(.jr-post__selo, .jr-msg, .jr-reply, .jr-aviso) { opacity: 0; transform: translateY(14px) scale(.96); }
+  .home-jornada[data-etapa="1"] .jr-direct { opacity: .5; transform: scale(.97); }
+
+  /* Etapa 2: a Nôti desce até o direct levando o recado; "digitando…". */
+  .home-jornada[data-etapa="2"] .jr-noti { transform: translate(-10px, 270px) rotate(8deg) scale(1.08); }
+  .home-jornada[data-etapa="2"] .jr-noti__apontando { opacity: 1; }
+  .home-jornada[data-etapa="2"] .jr-noti__comemorando { opacity: 0; }
+  .home-jornada[data-etapa="2"] .jr-noti__recado { opacity: 1; transform: none; }
+  .home-jornada[data-etapa="2"] .jr-typing { opacity: 1; }
+  .home-jornada[data-etapa="2"] :is(.jr-post__selo, .jr-msg, .jr-reply, .jr-aviso) { opacity: 0; transform: translateY(14px) scale(.96); }
+
+  /* Etapa 3: a mensagem com o link chega. */
+  .home-jornada[data-etapa="3"] .jr-noti { transform: translate(12px, 400px) rotate(-6deg); }
+  .home-jornada[data-etapa="3"] .jr-noti__apontando { opacity: 1; }
+  .home-jornada[data-etapa="3"] .jr-noti__comemorando { opacity: 0; }
+  .home-jornada[data-etapa="3"] :is(.jr-reply, .jr-aviso) { opacity: 0; transform: translateY(14px) scale(.96); }
+
+  /* Etapa 4 (e o estado sem JS): resposta da cliente + aviso de clique; a Nôti comemora. */
+
+  /* Presa na tela só com JS, movimento liberado e tela alta o bastante. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 761px) and (min-height: 700px) {
+    .home-jornada { height: 340vh; }
+    .home-jornada__pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; padding-block: 88px 24px; }
+    .home-jornada__pin > .container { width: 100%; }
+    .home-jornada__barra { display: block; height: 3px; margin-top: 26px; max-width: 360px; border-radius: 3px; background: #fff9; overflow: hidden; }
+    .home-jornada__barra i { display: block; height: 100%; background: var(--brand-ink); transform-origin: left; transform: scaleX(var(--p, 1)); }
+  }
+
+  @media (max-width: 1100px) { .home-jornada__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); } }
+  @media (max-width: 760px) {
+    .home-jornada__pin { padding-block: 64px; }
+    .home-jornada__grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+    .home-jornada h2 { font-size: 36px; }
+    .home-jornada__etapas li { font-size: 14px; }
+    .home-jornada__palco { max-width: 400px; width: 100%; margin-inline: auto; }
+    .jr-noti, .jr-noti img { width: 64px; }
+    .jr-noti { top: -46px; right: -4px; }
+    .jr-noti__recado { top: 22px; right: 56px; }
+    .jr-post__comentario p, .jr-msg > p, .jr-reply p { font-size: 13px; }
+    .jr-msg { margin-left: 16px; }
+    .home-jornada[data-etapa="1"] .jr-noti { transform: translate(-28px, 0) rotate(-6deg); }
+    .home-jornada[data-etapa="2"] .jr-noti { transform: translate(-4px, 262px) rotate(8deg) scale(1.05); }
+    .home-jornada[data-etapa="3"] .jr-noti { transform: translate(6px, 372px) rotate(-6deg); }
+    .jr-aviso { margin-left: 0; margin-right: auto; }
+  }
+  /* Celular: versão curta (menos tempo presa) e mostra só a etapa da vez. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (max-width: 760px) and (min-height: 640px) {
+    .home-jornada { height: 230vh; }
+    .home-jornada__pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; padding-block: 72px 12px; }
+    .home-jornada__pin > .container { width: 100%; }
+    .home-jornada__grid { gap: 22px; }
+    .home-jornada h2 { font-size: 30px; margin-top: 10px; }
+    .home-jornada__etapas { position: relative; margin-top: 14px; min-height: 30px; }
+    .home-jornada[data-etapa] .home-jornada__etapas li { position: absolute; inset: 0 0 auto 0; opacity: 0; transform: translateY(6px); }
+    .home-jornada[data-etapa="1"] .home-jornada__etapas li[data-etapa-item="1"],
+    .home-jornada[data-etapa="2"] .home-jornada__etapas li[data-etapa-item="2"],
+    .home-jornada[data-etapa="3"] .home-jornada__etapas li[data-etapa-item="3"],
+    .home-jornada[data-etapa="4"] .home-jornada__etapas li[data-etapa-item="4"] { opacity: 1; transform: none; }
+    .home-jornada__barra { display: block; height: 3px; margin-top: 12px; border-radius: 3px; background: #fff9; overflow: hidden; }
+    .home-jornada__barra i { display: block; height: 100%; background: var(--brand-ink); transform-origin: left; transform: scaleX(var(--p, 1)); }
+    .jr-direct__corpo { padding: 13px; gap: 10px; }
+    .jr-msg { padding: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .jr-typing i { animation: none; } }
+</style>

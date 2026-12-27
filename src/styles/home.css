@@ -678,3 +678,59 @@
   .home-how__noti { left: calc(50% - 168px); top: -8px; width: 62px; }
   .home-final__noti .home-final__bubble { margin-bottom: 38px; font-size: 18px; padding: 10px 18px; }
 }
+
+/* ---------- Cena 3: direct esvaziando (Antes × Depois) ----------
+   Sem JS / movimento reduzido / tela baixa: estado final parado (tudo respondido,
+   cartão "Pode comemorar" aceso). Com JS, home-motion escreve data-fase e
+   data-ok em cada linha; o CSS abaixo só existe para esses atributos. */
+.inbox { margin: 30px 0; max-width: 430px; background: #f7f1ea; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 24px #4a2c1a12; }
+.inbox__topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #e6dbcf; font-size: 12px; font-weight: 600; }
+.inbox__topo > span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+.inbox__contador { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; color: var(--ink-soft); }
+.inbox__contador > b { display: inline-grid; place-items: center; min-width: 30px; height: 24px; padding-inline: 7px; border-radius: 12px; font-size: 12px; font-weight: 700; color: #fff; background: #c40953; font-variant-numeric: tabular-nums; transition: background .3s; }
+.inbox__zerado { display: inline-flex; align-items: center; gap: 4px; color: #1f7a51; font-weight: 600; }
+.inbox__esperando { display: none; }
+.inbox:not([data-zerado]) .inbox__contador > b, .inbox[data-zerado="1"] .inbox__contador > b { display: none; }
+.inbox[data-zerado="0"] .inbox__esperando { display: inline; }
+.inbox[data-zerado="0"] .inbox__zerado { display: none; }
+.home-comparison .inbox__lista { display: block; }
+.home-comparison .inbox__lista li { display: flex; align-items: center; gap: 10px; padding: 9px 14px; font-size: 13px; line-height: 1.35; color: var(--ink); border-top: 1px solid #ece2d7; transition: background .35s; }
+.home-comparison .inbox__lista li:first-child { border-top: 0; }
+.inbox__avatar { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #efd5d8; color: #83515e; font-size: 11px; }
+.inbox__texto { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.inbox__texto b { display: block; font-size: 10px; font-weight: 600; color: #817472; }
+.home-comparison .inbox__status { flex: none; display: inline-flex; align-items: center; gap: 4px; margin: 0; font-size: 10px; font-weight: 600; }
+.home-comparison .inbox__status svg { margin: 0; }
+.inbox__status--espera { color: #a0896f; }
+.inbox__status--ok { padding: 3px 8px; border-radius: 12px; color: #fff; background: #1f8a5b; }
+.home-comparison .inbox__status--espera { display: none; }
+.home-comparison .inbox [data-ok="0"] .inbox__status--espera { display: inline-flex; }
+.home-comparison .inbox [data-ok="0"] .inbox__status--ok { display: none; }
+.inbox [data-ok="1"] { animation: inbox-ok .45s ease-out; }
+.inbox [data-ok="0"] { background: #fffaf5; }
+@keyframes inbox-ok { from { background: #d9f2e5; } to { background: transparent; } }
+.home-before-after[data-fase] .home-comparison__after { transition: opacity .45s, transform .45s, box-shadow .45s; }
+.home-before-after[data-fase] .home-comparison__noti { transition: opacity .35s, transform .5s cubic-bezier(.3, 1.5, .5, 1); }
+.home-before-after[data-fase="espera"] .home-comparison__after { opacity: .5; transform: scale(.97); }
+.home-before-after[data-fase="espera"] .home-comparison__noti { opacity: 0; transform: rotate(-10deg) scale(.4) translateY(30px); }
+.home-before-after[data-fase="fim"] .home-comparison__after { box-shadow: 0 0 0 3px #ff88b2, 0 24px 50px #6f0a3633; }
+
+/* Desktop: o par de cartões fica preso enquanto a caixa esvazia. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 901px) and (min-height: 800px) {
+  .home-before-after { --trilho: 110vh; }
+  .home-comparison__trilho::after { content: ""; display: block; height: var(--trilho); }
+  .home-comparison { position: sticky; top: 104px; }
+}
+/* Celular: só a caixa fica presa (versão curta); o "Pode comemorar" sobe por cima no fim. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (max-width: 900px) and (min-height: 700px) {
+  .home-before-after { --trilho: 80vh; }
+  .home-comparison__before { position: sticky; top: 72px; align-self: start; }
+  .home-comparison__after { z-index: 1; margin-top: var(--trilho); }
+}
+@media (max-width: 760px) {
+  .inbox { margin: 24px 0; }
+  .home-comparison .inbox__lista li { padding: 8px 12px; font-size: 12px; gap: 8px; }
+  .home-comparison .inbox__status--ok { padding: 3px 7px; }
+}
+/* As linhas da caixa não quebram (nowrap): sem min-width 0 o cartão alargava a coluna no celular. */
+.home-comparison > article { min-width: 0; }

@@ -39,6 +39,15 @@ export const es: CopyHome = {
     ],
   },
 
+  jornada: {
+    kicker: "CÓMO FUNCIONA, EN LA PRÁCTICA",
+    titulo: "Del comentario\nal {hl}clic en el enlace.{/hl}",
+    etapas: ["Llega el comentario a tu post.", "Nôti lleva el mensaje al DM.", "La respuesta llega con tu enlace.", "Ella responde. Y hace clic."],
+    direct: "DM",
+    aviso: "Nuevo clic en tu enlace",
+    avisoSub: "{nome} abrió “{link}” · ahora",
+  },
+
   autoridade: {
     kicker: "CUENTAS CONECTADAS A NOTIFIQUEI",
     titulo: "Grandes perfiles\nya están aquí.",
@@ -139,6 +148,10 @@ export const es: CopyHome = {
       "Enlaces que llegan a quien quiere saber más.",
       "Tu tiempo de vuelta para crear y vender.",
     ],
+    caixa: "DM",
+    esperandoRotulo: "esperando respuesta",
+    zerado: "todo respondido",
+    respondido: "respondido",
     cta: "Quiero esa rutina",
   },
 
